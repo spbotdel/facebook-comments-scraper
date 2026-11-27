@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "start": "node src/main.js",
-    "check": "node --check src/main.js && node --check src/parseComments.js && node --check src/settings.js && node --check src/paging.js && node --check src/charging.js",
+    "check": "node --check src/main.js && node --check src/parseComments.js && node --check src/settings.js && node --check src/paging.js && node --check src/charging.js && node --check src/feedbackId.js",
     "test": "node --test"
   },
   "dependencies": {

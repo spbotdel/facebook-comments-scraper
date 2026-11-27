@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.50 (zero-row fix 2026-11-27)
+- Root cause: Facebook stopped answering the comment queries for the numeric feedback id (`base64("feedback:<numeric>")` returned `{"data":{"node":null}}`, 0 edges, SUCCEEDED). The permalink HTML now carries an opaque feedback id (`base64("feedback:pfbid...")`) on the post's story node. doc_id `38580553541588665` and the variables shape were unchanged.
+- The top-level walk now resolves the feedback id from the story node of the target post (`src/feedbackId.js`, numeric fallback); reply queries use each comment's own feedback id.
+- New summary value `blocked: comment_list_empty_response` when a post announces comments but every comment-list page returns zero edges.
+- Verification: `npm test` 43/43; `npm run check` passed; beta runs `0osvKGbdrMgwgks5O` (20 rows), `eZPfQK44GQTNFWuaI` (group, 5 rows), `Ij04fAbWSlbuJ2pEh` (7 top + 5 replies).
+
 ## Unreleased - 2026-11-05
 
 - Added importable n8n workflow `docs/n8n/comments-to-slack-alerts.json` for new public comments -> Slack digests, using `dedupeStoreName`, `NEWEST`, replies, a `$0.05` per-run cap, and a bounded poll loop.

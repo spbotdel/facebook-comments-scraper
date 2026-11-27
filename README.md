@@ -212,7 +212,7 @@ The `OUTPUT` key in the default key-value store contains run-level coverage and 
 - `announcedComments`: Facebook's displayed count when available.
 - `rowsPushed`: comments and replies written to the dataset.
 - `coveragePercent`: collected rows divided by the announced count.
-- `blocked`: for example, `comment_list_not_served_without_login`.
+- `blocked`: for example, `comment_list_not_served_without_login` or `comment_list_empty_response` (the post announces comments but Facebook returned an empty list).
 - `stopReason`: cursor exhausted, row limit reached, date cutoff, block, or safety stop.
 - Per-post cursors that can be reused through `startCursorByPost`.
 
