@@ -396,6 +396,14 @@ Use the hosted Apify MCP server: start the run with call-actor, pass runtime and
 ### What format is the output?
 The default is a structured Apify dataset with text, author, date, reactions, URLs, parent and child links, and depth. Export it from Console or API as JSON, CSV, Excel, HTML, XML, or another supported format.
 
+## Related Actors
+
+| Need | Actor |
+| --- | --- |
+| Posts together with their comments from public groups, pages or profiles in one run | [Facebook Posts & Comments Scraper](https://apify.com/spbotdel/facebook-group-posts-comments-scraper) |
+| Public group posts with all recoverable photos, including hidden `+N` grids | [Facebook Group Posts & All Photos Scraper](https://apify.com/spbotdel/facebook-group-posts-all-photos-scraper) |
+| Public personal-profile posts with all recoverable photos | [Facebook Profile Posts & All Photos Scraper](https://apify.com/spbotdel/facebook-profile-posts-all-photos-scraper) |
+
 ## Support and disclosures
 
 Open an issue on the Actor page for bugs, feature requests, or integration questions.
