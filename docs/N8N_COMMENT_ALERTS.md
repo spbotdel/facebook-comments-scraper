@@ -4,7 +4,7 @@
 
 ## What it does
 
-1. Starts **Facebook Post Comments Scraper** for one public post.
+1. Starts **Facebook Comments Scraper - Replies & Reactions** for one public post.
 2. Uses `commentsSortOrder=NEWEST`, `onlyCommentsNewerThan=7 days`, replies enabled, and a `$0.05` charge cap.
 3. Polls the run every 15 seconds, with a maximum of 40 polls (about 10 minutes).
 4. Reuses the same `dedupeStoreName` on every run, so already delivered comment IDs are skipped by the Actor.

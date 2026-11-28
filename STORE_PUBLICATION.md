@@ -8,7 +8,7 @@ Updated: 2026-10-03, after the Store copy and SEO audit.
 
 ### Regular display
 
-- Name: **Facebook Post Comments Scraper**
+- Name: **Facebook Comments Scraper - Replies & Reactions** (до 2026-11-28: Facebook Post Comments Scraper)
 - Name length: 30 characters.
 - Description length: 294 characters, within Apify's 300-character Store limit.
 
