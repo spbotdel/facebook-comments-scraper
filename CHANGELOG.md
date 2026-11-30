@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased - 2026-11-30
+- Default memory 4096 -> 2048 MB (`apply-default-memory.mjs`); the start event is now $0.006 per run at the default.
+- Platform usage is paid by the developer (`isPPEPlatformUsagePaidByUser` off, `apply-platform-usage.mjs`); event prices are unchanged. README, STORE_PUBLICATION.md and llms.txt updated.
+
 ## 0.0.50 (zero-row fix 2026-11-27)
 - Root cause: Facebook stopped answering the comment queries for the numeric feedback id (`base64("feedback:<numeric>")` returned `{"data":{"node":null}}`, 0 edges, SUCCEEDED). The permalink HTML now carries an opaque feedback id (`base64("feedback:pfbid...")`) on the post's story node. doc_id `38580553541588665` and the variables shape were unchanged.
 - The top-level walk now resolves the feedback id from the story node of the target post (`src/feedbackId.js`, numeric fallback); reply queries use each comment's own feedback id.

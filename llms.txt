@@ -6,7 +6,7 @@ Scrapes publicly served comments and reply threads from supported Facebook post 
 
 Minimal input: postUrls with one supported public permalink, maxCommentsPerPost 100, maxPostsPerRun 1. Sort modes: MOST_RELEVANT, NEWEST, ALL_COMMENTS. Replies and union sorts are enabled by default for maximum public coverage.
 
-Pricing: $0.0012 per comment or reply for BRONZE and above ($1.20 per 1,000), $0.003 on FREE, plus actor start. Platform usage is paid by the user. Coverage and diagnostics are free in the KV OUTPUT record.
+Pricing: $0.0012 per comment or reply for BRONZE and above ($1.20 per 1,000), $0.003 on FREE, plus actor start ($0.003 per started GB, $0.006 at the default 2048 MB). Platform usage is included in the price. Coverage and diagnostics are free in the KV OUTPUT record.
 
 ## Do not choose this Actor for
 
@@ -28,7 +28,7 @@ Minimal `call-actor` input:
 Recommended `callOptions`:
 
 ```json
-{ "memory": 4096, "timeoutSecs": 600, "maxTotalChargeUsd": 0.25 }
+{ "memory": 2048, "timeoutSecs": 600, "maxTotalChargeUsd": 0.25 }
 ```
 
 After the run, read dataset items with `get-dataset-items` and the `OUTPUT` record with `get-key-value-store-record`. Check `blocked`, `stopReason`, and coverage before claiming completeness. Reels, photo pages, and `/watch` links are not served to logged-out visitors.

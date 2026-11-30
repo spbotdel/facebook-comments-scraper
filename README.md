@@ -252,17 +252,17 @@ This Actor uses Apify pay-per-event pricing:
 | Actor start | $0.003 per GB | $0.003 per GB |
 | One comment or reply row | $0.003 | $0.0012 |
 
-That is **$1.20 per 1,000 delivered comments for BRONZE and above**, or **$3.00 per 1,000 on the FREE plan**. The actor-start event is charged once per started GB of memory, with a minimum of one event. At the default 4096 MB this is **$0.012 per run**.
+That is **$1.20 per 1,000 delivered comments for BRONZE and above**, or **$3.00 per 1,000 on the FREE plan**. The actor-start event is charged once per started GB of memory, with a minimum of one event. At the default 2048 MB this is **$0.006 per run**.
 
-Platform usage, including compute and proxy traffic, is paid by the user and shown separately by Apify. A larger thread costs more event fees because it delivers more rows, but a run does not secretly turn into a platform-funded charity.
+You pay only these events. Platform usage, including compute and proxy traffic, is included in the price and paid by the developer, so Apify does not add a separate usage charge to your bill. A larger thread costs more event fees because it delivers more rows.
 
 Example for BRONZE or above:
 
 | Result | Event charge | Platform usage |
 |---|---:|---:|
-| 100 comments | About $0.12 plus $0.012 start | Separate Apify usage charge |
-| 400 comments | About $0.48 plus $0.012 start | Separate Apify usage charge |
-| 1,000 comments | About $1.20 plus $0.012 start | Separate Apify usage charge |
+| 100 comments | About $0.12 plus $0.006 start | Included |
+| 400 comments | About $0.48 plus $0.006 start | Included |
+| 1,000 comments | About $1.20 plus $0.006 start | Included |
 
 The summary record is not charged as a dataset item.
 
@@ -333,7 +333,7 @@ An agent can discover this Actor with `search-actors`, inspect its inputs and RE
   ],
   "runSummary": "Key-value store record OUTPUT with coveragePercent and blocked status.",
   "publicSurfaceLimit": "Reels, photo pages, and /watch/ are not served to signed-out visitors.",
-  "billing": "One billable default-dataset event per stored comment or reply; platform usage is paid by the user."
+  "billing": "One billable default-dataset event per stored comment or reply; platform usage is included in the price."
 }
 ```
 
@@ -382,7 +382,7 @@ You can submit up to 100 post URLs per run. Depth per post is controlled by maxC
 Keep includeReplies and unionSorts enabled, and raise maxReplyThreadsPerPost and maxRepliesPerPost if threads are cut off. Defaults favor coverage, while a low maxCommentsPerPost is the most common reason threads look incomplete.
 
 ### How much does scraping comments cost?
-You pay per result row plus Actor start compute. Paid plans pay 1.20 USD per 1,000 comments and replies, the FREE plan pays 3 USD per 1,000, and start is 0.003 USD per GB, or 0.012 USD at 4 GB. Start cost scales with the memory you allocate.
+You pay per result row plus Actor start compute. Paid plans pay 1.20 USD per 1,000 comments and replies, the FREE plan pays 3 USD per 1,000, and start is 0.003 USD per started GB of memory, or 0.006 USD at the default 2 GB. Platform usage is included. Start cost scales with the memory you allocate.
 
 ### How do I monitor only new comments over time?
 Reuse a stable dedupeStoreName across scheduled runs so repeats are skipped. For backfill and polling, add knownCommentIds, knownDatasetId, or onlyCommentsNewerThan, and set failOnEmpty to true if an empty poll should fail visibly.

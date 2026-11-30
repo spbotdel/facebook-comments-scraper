@@ -36,7 +36,7 @@ These categories cover the primary human search surface, the agent discovery sur
 
 ## Pricing
 
-Use Apify pay-per-event pricing with platform usage paid by the user.
+Use Apify pay-per-event pricing with platform usage paid by the developer.
 
 | Event | FREE | BRONZE and above |
 |---|---:|---:|
